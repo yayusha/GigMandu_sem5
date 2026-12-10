@@ -37,12 +37,18 @@ class OnboardingPage3 extends StatelessWidget {
         bottom: false,
         child: Column(
           children: [
-            Align(
-              alignment: Alignment.topRight,
-              child: TextButton(
-                onPressed: _skip,
-                child: Text('Skip', style: _style(20, color: Colors.grey)),
-              ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                IconButton(
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  icon: const Icon(Icons.arrow_back, color: Colors.grey, size: 26),
+                ),
+                TextButton(
+                  onPressed: _skip,
+                  child: Text('Skip', style: _style(20, color: Colors.grey)),
+                ),
+              ],
             ),
             Expanded(
               child: Padding(
