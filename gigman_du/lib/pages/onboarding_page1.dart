@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'onboarding_page2.dart';
 
 const Color _blue = Color(0xFF346ED3);
 const Color _orange = Color(0xFFF0963A);
+const Color _grey = Color(0xFFE5E5E5);
 const String _serif = 'Georgia';
 const List<String> _serifFallback = ['Times New Roman', 'serif'];
 
@@ -18,8 +20,10 @@ class OnboardingPage extends StatelessWidget {
     );
   }
 
-  void _next() {
-    // Add navigation to the next screen here when it exists.
+  void _next(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const OnboardingPage2()),
+    );
   }
 
   void _skip() {
@@ -78,9 +82,9 @@ class OnboardingPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 14),
                     Text(
-                      'Make your experience of exploring\n job easy and more effective',
+                      'Make your experience of exploring\njob easy and more effective',
                       textAlign: TextAlign.center,
-                      style: _style(14, color: const Color.fromARGB(255, 135, 135, 135)),
+                      style: _style(14, color: const Color(0xFF878787)),
                     ),
                     const Spacer(),
                   ],
@@ -104,9 +108,8 @@ class OnboardingPage extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       _dot(_orange),
-                      _dot(const Color.fromARGB(255, 177, 175, 175)),
-                      _dot(const Color.fromARGB(255, 177, 175, 175)),
-                      
+                      _dot(_grey),
+                      _dot(_grey),
                     ],
                   ),
                   const SizedBox(height: 32),
@@ -114,7 +117,7 @@ class OnboardingPage extends StatelessWidget {
                     width: 140,
                     height: 48,
                     child: ElevatedButton(
-                      onPressed: _next,
+                      onPressed: () => _next(context),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: _blue,
                         foregroundColor: Colors.white,
