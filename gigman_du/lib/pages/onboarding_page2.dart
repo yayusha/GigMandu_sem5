@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'onboarding_page3.dart';
+import 'login_page.dart';
 
 const Color _blue = Color(0xFF346ED3);
 const Color _orange = Color(0xFFF0963A);
@@ -26,8 +27,10 @@ class OnboardingPage2 extends StatelessWidget {
     );
   }
 
-  void _skip() {
-    // Add navigation to login or home screen here when it exists.
+  void _skip(BuildContext context) {
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (_) => const SignInPage()),
+    );
   }
 
   @override
@@ -48,7 +51,7 @@ class OnboardingPage2 extends StatelessWidget {
                   icon: const Icon(Icons.arrow_back, color: Colors.grey, size: 26),
                 ),
                 TextButton(
-                  onPressed: _skip,
+                  onPressed: () => _skip(context),
                   child: Text('Skip', style: _style(20, color: Colors.grey)),
                 ),
               ],

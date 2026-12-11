@@ -18,7 +18,7 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   // How long the splash stays on screen before moving to onboarding.
-  static const Duration _showFor = Duration(seconds: 10);
+  static const Duration _showFor = Duration(seconds: 5);
 
   Timer? _timer;
 
