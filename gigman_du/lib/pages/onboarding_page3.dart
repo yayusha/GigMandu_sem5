@@ -90,7 +90,7 @@ class OnboardingPage3 extends StatelessWidget {
                     ),
                     const SizedBox(height: 14),
                     Text(
-                      'Discover jobs close to home and find\n the one that suits you best',
+                      'Discover jobs close to home and\n find the one that suits you best',
                       textAlign: TextAlign.center,
                       style: _style(14, color: const Color(0xFF878787)),
                     ),

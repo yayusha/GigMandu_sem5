@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../model/login_model.dart';
 import '../widgets/login_widget.dart';
+import 'register_page.dart';
 
 class SignInPage extends StatefulWidget {
   const SignInPage({super.key});
@@ -107,7 +108,7 @@ class _SignInPageState extends State<SignInPage> {
                             fontSize: 16,
                             fontFamily: kSerif)),
                     GestureDetector(
-                      onTap: () {},
+                      onTap: () => Navigator.pushReplacement(context,MaterialPageRoute(builder: (_) => const SignUpPage()),),
                       child: const Text(' Sign up',
                           style: TextStyle(
                               color: kBlue, fontSize: 16, fontFamily: kSerif)),
