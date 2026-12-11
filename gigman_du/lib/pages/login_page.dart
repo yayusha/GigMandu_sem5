@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../model/login_model.dart';
 import '../widgets/login_widget.dart';
 import 'register_page.dart';
+import 'dashboard_page.dart';
 
 class SignInPage extends StatefulWidget {
   const SignInPage({super.key});
@@ -23,14 +24,15 @@ class _SignInPageState extends State<SignInPage> {
   }
 
   void _login() {
-    if (_formKey.currentState!.validate()) {
-      final data = LoginModel(email: _email.text, password: _password.text);
-      debugPrint(data.toJson().toString()); // Send this to your API
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Login successful')),
-      );
-    }
+  if (_formKey.currentState!.validate()) {
+    final data = LoginModel(email: _email.text, password: _password.text);
+    debugPrint(data.toJson().toString()); // Send this to your API
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => const DashboardPage()),
+    );
   }
+}
 
   @override
   Widget build(BuildContext context) {
