@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Colors
 const kBlue = Color(0xFF2F6FD4);
@@ -17,17 +17,28 @@ class AppLogo extends StatelessWidget {
         const CircleAvatar(
           radius: 26,
           backgroundColor: kBlue,
-          child: Text('GM.',
-              style: TextStyle(color: Colors.white, fontFamily: kSerif)),
+          child: Text(
+            'GM.',
+            style: TextStyle(color: Colors.white, fontFamily: kSerif),
+          ),
         ),
         const SizedBox(width: 12),
         RichText(
           text: const TextSpan(
             style: TextStyle(fontSize: 26, fontFamily: kSerif),
             children: [
-              TextSpan(text: 'GiG', style: TextStyle(color: kBlue)),
-              TextSpan(text: 'Mandu', style: TextStyle(color: Colors.black)),
-              TextSpan(text: '.', style: TextStyle(color: kBlue)),
+              TextSpan(
+                text: 'GiG',
+                style: TextStyle(color: kBlue),
+              ),
+              TextSpan(
+                text: 'Mandu',
+                style: TextStyle(color: Colors.black),
+              ),
+              TextSpan(
+                text: '.',
+                style: TextStyle(color: kBlue),
+              ),
             ],
           ),
         ),
@@ -69,17 +80,19 @@ class _CustomTextFieldState extends State<CustomTextField> {
   bool _obscure = true;
 
   OutlineInputBorder _border(Color c) => OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: c),
-      );
+    borderRadius: BorderRadius.circular(14),
+    borderSide: BorderSide(color: c),
+  );
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(widget.label,
-            style: const TextStyle(fontSize: 16, fontFamily: kSerif)),
+        Text(
+          widget.label,
+          style: const TextStyle(fontSize: 16, fontFamily: kSerif),
+        ),
         const SizedBox(height: 8),
         TextFormField(
           controller: widget.controller,
@@ -90,8 +103,11 @@ class _CustomTextFieldState extends State<CustomTextField> {
           onFieldSubmitted: widget.onSubmitted,
           decoration: InputDecoration(
             hintText: widget.hint,
-            hintStyle:
-                const TextStyle(color: kHint, fontSize: 13, fontFamily: kSerif),
+            hintStyle: const TextStyle(
+              color: kHint,
+              fontSize: 13,
+              fontFamily: kSerif,
+            ),
             filled: true,
             fillColor: kGrey,
             prefixIcon: Icon(widget.icon, color: kBlue, size: 20),

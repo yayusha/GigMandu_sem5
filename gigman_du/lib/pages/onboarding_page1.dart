@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'onboarding_page2.dart';
 import 'login_page.dart';
 
@@ -22,15 +23,13 @@ class OnboardingPage extends StatelessWidget {
   }
 
   void _next(BuildContext context) {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const OnboardingPage2()),
-    );
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const OnboardingPage2()));
   }
 
-    void _skip(BuildContext context) {
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const SignInPage()),
-    );
+  void _skip(BuildContext context) {
+    Navigator.of(context)
+        .pushReplacement(MaterialPageRoute(builder: (_) => const SignInPage()));
   }
 
   @override
@@ -67,7 +66,7 @@ class OnboardingPage extends StatelessWidget {
                       child: Image.asset(
                         'assets/images/cuate.png',
                         fit: BoxFit.contain,
-                        errorBuilder: (_, error, ___) {
+                        errorBuilder: (_, error, _) {
                           debugPrint('Image error: $error');
                           return const Icon(
                             Icons.image_outlined,
@@ -109,11 +108,7 @@ class OnboardingPage extends StatelessWidget {
                 children: [
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      _dot(_orange),
-                      _dot(_grey),
-                      _dot(_grey),
-                    ],
+                    children: [_dot(_orange), _dot(_grey), _dot(_grey)],
                   ),
                   const SizedBox(height: 32),
                   SizedBox(
@@ -128,7 +123,10 @@ class OnboardingPage extends StatelessWidget {
                           borderRadius: BorderRadius.circular(14),
                         ),
                       ),
-                      child: Text('Next', style: _style(18, color: Colors.white)),
+                      child: Text(
+                        'Next',
+                        style: _style(18, color: Colors.white),
+                      ),
                     ),
                   ),
                 ],

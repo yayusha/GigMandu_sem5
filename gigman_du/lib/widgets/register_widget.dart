@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../model/register_model.dart';
 
 const Color kGigBlue = Color(0xFF2F6FD6);
@@ -45,17 +46,23 @@ class _RegisterWidgetState extends State<RegisterWidget> {
     setState(() => _termsError = !_agreed);
     if (!formOk || !_agreed) return;
 
-    widget.onRegister(RegisterModel(
-      fullName: _nameCtrl.text.trim(),
-      email: _emailCtrl.text.trim(),
-      password: _passCtrl.text,
-      confirmPassword: _confirmCtrl.text,
-      agreedToTerms: _agreed,
-    ));
+    widget.onRegister(
+      RegisterModel(
+        fullName: _nameCtrl.text.trim(),
+        email: _emailCtrl.text.trim(),
+        password: _passCtrl.text,
+        confirmPassword: _confirmCtrl.text,
+        agreedToTerms: _agreed,
+      ),
+    );
   }
 
-  TextStyle get _labelStyle =>
-      const TextStyle(fontFamily: 'Times New Roman', fontFamilyFallback: ['serif'], fontSize: 15, color: Colors.black);
+  TextStyle get _labelStyle => const TextStyle(
+    fontFamily: 'Times New Roman',
+    fontFamilyFallback: ['serif'],
+    fontSize: 15,
+    color: Colors.black,
+  );
 
   InputDecoration _decoration({
     required String hint,
@@ -64,7 +71,12 @@ class _RegisterWidgetState extends State<RegisterWidget> {
   }) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(fontFamily: 'Times New Roman', fontFamilyFallback: ['serif'], fontSize: 13, color: Colors.black38),
+      hintStyle: const TextStyle(
+        fontFamily: 'Times New Roman',
+        fontFamilyFallback: ['serif'],
+        fontSize: 13,
+        color: Colors.black38,
+      ),
       prefixIcon: Icon(icon, color: kGigBlue, size: 20),
       suffixIcon: suffix,
       filled: true,
@@ -78,18 +90,18 @@ class _RegisterWidgetState extends State<RegisterWidget> {
   }
 
   Widget _label(String text) => Padding(
-        padding: const EdgeInsets.only(top: 12, bottom: 6),
-        child: Text(text, style: _labelStyle),
-      );
+    padding: const EdgeInsets.only(top: 12, bottom: 6),
+    child: Text(text, style: _labelStyle),
+  );
 
   Widget _eye(bool hidden, VoidCallback onTap) => IconButton(
-        icon: Icon(
-          hidden ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-          size: 20,
-          color: Colors.black87,
-        ),
-        onPressed: onTap,
-      );
+    icon: Icon(
+      hidden ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+      size: 20,
+      color: Colors.black87,
+    ),
+    onPressed: onTap,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -129,7 +141,10 @@ class _RegisterWidgetState extends State<RegisterWidget> {
             decoration: _decoration(
               hint: 'New Password',
               icon: Icons.vpn_key,
-              suffix: _eye(_hidePass, () => setState(() => _hidePass = !_hidePass)),
+              suffix: _eye(
+                _hidePass,
+                () => setState(() => _hidePass = !_hidePass),
+              ),
             ),
           ),
           _label('Confirm Password'),
@@ -143,7 +158,9 @@ class _RegisterWidgetState extends State<RegisterWidget> {
               hint: 'Confirm Password',
               icon: Icons.lock,
               suffix: _eye(
-                  _hideConfirm, () => setState(() => _hideConfirm = !_hideConfirm)),
+                _hideConfirm,
+                () => setState(() => _hideConfirm = !_hideConfirm),
+              ),
             ),
           ),
           const SizedBox(height: 14),
@@ -156,7 +173,8 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                   value: _agreed,
                   activeColor: kGigBlue,
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(4)),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
                   onChanged: (v) => setState(() {
                     _agreed = v ?? false;
                     if (_agreed) _termsError = false;
@@ -166,7 +184,12 @@ class _RegisterWidgetState extends State<RegisterWidget> {
               const SizedBox(width: 8),
               Text(
                 'I agree to the terms & conditions',
-                style: const TextStyle(fontFamily: 'Times New Roman', fontFamilyFallback: ['serif'], fontSize: 11, color: Colors.black45),
+                style: const TextStyle(
+                  fontFamily: 'Times New Roman',
+                  fontFamilyFallback: ['serif'],
+                  fontSize: 11,
+                  color: Colors.black45,
+                ),
               ),
             ],
           ),
@@ -188,17 +211,26 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                 backgroundColor: kGigBlue,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               child: widget.isLoading
                   ? const SizedBox(
                       width: 20,
                       height: 20,
                       child: CircularProgressIndicator(
-                          strokeWidth: 2, color: Colors.white),
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
                     )
-                  : Text('Register',
-                      style: const TextStyle(fontFamily: 'Times New Roman', fontFamilyFallback: ['serif'], fontSize: 17)),
+                  : Text(
+                      'Register',
+                      style: const TextStyle(
+                        fontFamily: 'Times New Roman',
+                        fontFamilyFallback: ['serif'],
+                        fontSize: 17,
+                      ),
+                    ),
             ),
           ),
         ],

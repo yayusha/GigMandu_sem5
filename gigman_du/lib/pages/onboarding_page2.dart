@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'onboarding_page3.dart';
 import 'login_page.dart';
 
@@ -22,15 +23,13 @@ class OnboardingPage2 extends StatelessWidget {
   }
 
   void _next(BuildContext context) {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const OnboardingPage3()),
-    );
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const OnboardingPage3()));
   }
 
   void _skip(BuildContext context) {
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const SignInPage()),
-    );
+    Navigator.of(context)
+        .pushReplacement(MaterialPageRoute(builder: (_) => const SignInPage()));
   }
 
   @override
@@ -48,7 +47,11 @@ class OnboardingPage2 extends StatelessWidget {
               children: [
                 IconButton(
                   onPressed: () => Navigator.of(context).maybePop(),
-                  icon: const Icon(Icons.arrow_back, color: Colors.grey, size: 26),
+                  icon: const Icon(
+                    Icons.arrow_back,
+                    color: Colors.grey,
+                    size: 26,
+                  ),
                 ),
                 TextButton(
                   onPressed: () => _skip(context),
@@ -73,7 +76,7 @@ class OnboardingPage2 extends StatelessWidget {
                       child: Image.asset(
                         'assets/images/cuate1.png',
                         fit: BoxFit.contain,
-                        errorBuilder: (_, error, ___) {
+                        errorBuilder: (_, error, _) {
                           debugPrint('Image error: $error');
                           return const Icon(
                             Icons.image_outlined,
@@ -115,11 +118,7 @@ class OnboardingPage2 extends StatelessWidget {
                 children: [
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      _dot(_grey),
-                      _dot(_orange),
-                      _dot(_grey),
-                    ],
+                    children: [_dot(_grey), _dot(_orange), _dot(_grey)],
                   ),
                   const SizedBox(height: 32),
                   SizedBox(
@@ -134,7 +133,10 @@ class OnboardingPage2 extends StatelessWidget {
                           borderRadius: BorderRadius.circular(14),
                         ),
                       ),
-                      child: Text('Next', style: _style(18, color: Colors.white)),
+                      child: Text(
+                        'Next',
+                        style: _style(18, color: Colors.white),
+                      ),
                     ),
                   ),
                 ],

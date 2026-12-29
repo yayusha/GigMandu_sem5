@@ -1,5 +1,7 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import 'onboarding_page1.dart';
 
 const Color kBlue = Color(0xFF346ED3);
@@ -30,7 +32,7 @@ class _SplashScreenState extends State<SplashScreen> {
       Navigator.of(context).pushReplacement(
         PageRouteBuilder(
           transitionDuration: Duration.zero,
-          pageBuilder: (_, __, ___) => const OnboardingPage(),
+          pageBuilder: (_, _, _) => const OnboardingPage(),
         ),
       );
     });
@@ -43,12 +45,12 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   TextStyle get _wordStyle => const TextStyle(
-        fontFamily: kSerif,
-        fontFamilyFallback: kSerifFallback,
-        fontSize: 42,
-        height: 1,
-        color: kInk,
-      );
+    fontFamily: kSerif,
+    fontFamilyFallback: kSerifFallback,
+    fontSize: 42,
+    height: 1,
+    color: kInk,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -64,9 +66,15 @@ class _SplashScreenState extends State<SplashScreen> {
               TextSpan(
                 style: _wordStyle,
                 children: const [
-                  TextSpan(text: 'GiG', style: TextStyle(color: kBlue)),
+                  TextSpan(
+                    text: 'GiG',
+                    style: TextStyle(color: kBlue),
+                  ),
                   TextSpan(text: 'Mandu'),
-                  TextSpan(text: '.', style: TextStyle(color: kBlue)),
+                  TextSpan(
+                    text: '.',
+                    style: TextStyle(color: kBlue),
+                  ),
                 ],
               ),
             ),
