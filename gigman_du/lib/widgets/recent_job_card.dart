@@ -33,7 +33,7 @@ class RecentJobCard extends StatelessWidget {
           errorBuilder: (context, error, stackTrace) =>
               CircleAvatar(child: Text(company[0])),
         ),
-        title: Text(title, style: const TextStyle(fontFamily: 'serif')),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
         subtitle: Text('$company, $mode\n$posted'),
         isThreeLine: true,
         trailing: IconButton(

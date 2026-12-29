@@ -18,7 +18,7 @@ class _DashboardPageState extends State<DashboardPage> {
   Widget build(BuildContext context) {
     const screens = [
       HomeScreen(),
-      ChatScreen(),
+      ChatPage(),
       ProfileScreen(),
     ];
 

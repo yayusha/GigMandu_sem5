@@ -1,5 +1,5 @@
-// import 'package:gigman_du/pages/dashboard_page.dart';
 import 'package:gigman_du/pages/splash_screen.dart';
+import 'package:gigman_du/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class App extends StatelessWidget {
@@ -8,7 +8,7 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: ThemeData(fontFamily: 'Inter'),
+      theme: getApplicationThemeData(),
       home: const SplashScreen(),
     );
   }

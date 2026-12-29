@@ -58,8 +58,8 @@ class PopularJobCard extends StatelessWidget {
                       Text(
                         company,
                         style: const TextStyle(
-                          fontFamily: 'serif',
                           fontSize: 20,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                       Text(place, style: const TextStyle(fontSize: 12)),
@@ -75,7 +75,7 @@ class PopularJobCard extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               title,
-              style: const TextStyle(fontFamily: 'serif', fontSize: 20),
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 16),
             Row(

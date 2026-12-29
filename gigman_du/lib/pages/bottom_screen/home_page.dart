@@ -85,15 +85,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Text(
                     'Hello Aayusha,',
-                    style: TextStyle(
-                      fontFamily: 'serif',
-                      fontSize: 20,
-                      color: Colors.grey,
-                    ),
+                    style: TextStyle(fontSize: 20, color: Colors.grey),
                   ),
                   Text(
                     'Find Your Perfect Job.',
-                    style: TextStyle(fontFamily: 'serif', fontSize: 24),
+                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
                   ),
                 ],
               ),
@@ -149,7 +145,7 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             const Text(
               'Popular Jobs',
-              style: TextStyle(fontFamily: 'serif', fontSize: 20),
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
             ),
             TextButton(
               onPressed: () {},
@@ -179,7 +175,7 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             const Text(
               'Recent Jobs',
-              style: TextStyle(fontFamily: 'serif', fontSize: 20),
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
             ),
             TextButton(
               onPressed: () {},
