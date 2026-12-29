@@ -1,5 +1,6 @@
 import 'package:gigman_du/pages/dashboard_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:gigman_du/theme/app_theme.dart';
 
 // import 'package:gigman_du/pages/splash_screen.dart';
 
