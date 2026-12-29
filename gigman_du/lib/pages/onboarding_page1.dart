@@ -1,43 +1,40 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'onboarding_page2.dart';
+import '../theme/app_color.dart';
 import 'login_page.dart';
+import 'onboarding_page2.dart';
 
-const Color _blue = Color(0xFF346ED3);
 const Color _orange = Color(0xFFF0963A);
-const Color _grey = Color(0xFFE5E5E5);
-const String _serif = 'Georgia';
-const List<String> _serifFallback = ['Times New Roman', 'serif'];
 
 class OnboardingPage extends StatelessWidget {
   const OnboardingPage({super.key});
 
-  TextStyle _style(double size, {Color color = Colors.black, double? height}) {
-    return TextStyle(
-      fontFamily: _serif,
-      fontFamilyFallback: _serifFallback,
-      fontSize: size,
-      color: color,
-      height: height,
-    );
-  }
-
   void _next(BuildContext context) {
-    Navigator.of(context)
-        .push(MaterialPageRoute(builder: (_) => const OnboardingPage2()));
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => const OnboardingPage2()));
   }
 
   void _skip(BuildContext context) {
-    Navigator.of(context)
-        .pushReplacement(MaterialPageRoute(builder: (_) => const SignInPage()));
+    Navigator.of(
+      context,
+    ).pushReplacement(MaterialPageRoute(builder: (_) => const SignInPage()));
+  }
+
+  Widget _dot(Color color) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 4),
+      width: 12,
+      height: 12,
+      decoration: BoxDecoration(shape: BoxShape.circle, color: color),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final bottomInset = MediaQuery.of(context).padding.bottom;
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return Scaffold(
-      backgroundColor: Colors.white,
       body: SafeArea(
         bottom: false,
         child: Column(
@@ -46,7 +43,10 @@ class OnboardingPage extends StatelessWidget {
               alignment: Alignment.topRight,
               child: TextButton(
                 onPressed: () => _skip(context),
-                child: Text('Skip', style: _style(20, color: Colors.grey)),
+                child: const Text(
+                  'Skip',
+                  style: TextStyle(fontSize: 18, color: AppColor.inactive),
+                ),
               ),
             ),
             Expanded(
@@ -59,7 +59,7 @@ class OnboardingPage extends StatelessWidget {
                       width: 260,
                       height: 260,
                       decoration: const BoxDecoration(
-                        color: _blue,
+                        color: AppColor.primary,
                         shape: BoxShape.circle,
                       ),
                       padding: const EdgeInsets.all(24),
@@ -77,16 +77,20 @@ class OnboardingPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 40),
-                    Text(
+                    const Text(
                       'Search Job Easier\nand Effective.',
                       textAlign: TextAlign.center,
-                      style: _style(30, height: 1.3),
+                      style: TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.w700,
+                        height: 1.3,
+                      ),
                     ),
                     const SizedBox(height: 14),
-                    Text(
+                    const Text(
                       'Make your experience of exploring\njob easy and more effective',
                       textAlign: TextAlign.center,
-                      style: _style(14, color: const Color(0xFF878787)),
+                      style: TextStyle(fontSize: 14, color: Color(0xFF878787)),
                     ),
                     const Spacer(),
                   ],
@@ -100,7 +104,7 @@ class OnboardingPage extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Colors.white, Color(0xFF4A78C8)],
+                  colors: [AppColor.background, AppColor.primary],
                 ),
               ),
               child: Column(
@@ -108,24 +112,27 @@ class OnboardingPage extends StatelessWidget {
                 children: [
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: [_dot(_orange), _dot(_grey), _dot(_grey)],
+                    children: [
+                      _dot(_orange),
+                      _dot(AppColor.disabledBorder),
+                      _dot(AppColor.disabledBorder),
+                    ],
                   ),
                   const SizedBox(height: 32),
                   SizedBox(
                     width: 140,
-                    height: 48,
                     child: ElevatedButton(
                       onPressed: () => _next(context),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: _blue,
+                        backgroundColor: AppColor.primary,
                         foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
                       ),
-                      child: Text(
+                      child: const Text(
                         'Next',
-                        style: _style(18, color: Colors.white),
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ),
@@ -135,15 +142,6 @@ class OnboardingPage extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-
-  Widget _dot(Color color) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 4),
-      width: 12,
-      height: 12,
-      decoration: BoxDecoration(shape: BoxShape.circle, color: color),
     );
   }
 }

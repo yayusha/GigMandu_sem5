@@ -100,7 +100,7 @@ class _SignUpPageState extends State<SignUpPage> {
     final theme = Theme.of(context);
     return Theme(
       data: theme.copyWith(
-        textTheme: theme.textTheme.apply(fontFamily: 'serif'),
+        textTheme: theme.textTheme.apply(fontFamily: 'Inter'),
       ),
       child: Scaffold(
         body: SafeArea(
@@ -126,7 +126,7 @@ class _SignUpPageState extends State<SignUpPage> {
                       Text.rich(
                         TextSpan(
                           style: TextStyle(
-                            fontFamily: 'serif',
+                            fontFamily: 'Inter',
                             fontSize: 30,
                             color: Colors.black,
                           ),

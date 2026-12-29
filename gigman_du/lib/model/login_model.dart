@@ -5,9 +5,9 @@ class LoginModel {
   LoginModel({required this.email, required this.password});
 
   Map<String, dynamic> toJson() => {
-        'email': email.trim().toLowerCase(),
-        'password': password,
-      };
+    'email': email.trim().toLowerCase(),
+    'password': password,
+  };
 
   static String? validateEmail(String? v) {
     final value = v?.trim() ?? '';
