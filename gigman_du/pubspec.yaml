@@ -62,7 +62,7 @@ flutter:
   assets:
     - assets/images/
     - assets/icons/
-      fonts:
+  fonts:
     - family: Inter
       fonts:
         - asset: assets/fonts/Inter-Regular.ttf

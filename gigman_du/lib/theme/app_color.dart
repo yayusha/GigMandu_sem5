@@ -10,4 +10,6 @@ class AppColor {
   static const Color inactive = Color(0xFFAAAAAA);
   static const Color border = Color(0xFF9E9E9E);
   static const Color disabledBorder = Color(0xFFE0E0E0);
+  static const Color fieldFill = Color(0xFFDEDEDE);
+  static const Color hint = Color(0xFF666666);
 }
