@@ -3,8 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_color.dart';
 
-/// Labelled, filled text field used across the auth pages.
-/// Set [isPassword] to get the show/hide eye button automatically.
 class TextFieldWidget extends StatefulWidget {
   const TextFieldWidget({
     super.key,
