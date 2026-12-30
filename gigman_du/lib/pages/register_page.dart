@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../model/register_model.dart';
 import '../theme/app_color.dart';
+import '../widgets/text_field_widget.dart';
 import 'login_page.dart';
 
 class SignUpPage extends StatefulWidget {
@@ -20,8 +21,6 @@ class _SignUpPageState extends State<SignUpPage> {
   final _phone = TextEditingController();
   final _dob = TextEditingController();
   final _confirm = TextEditingController();
-  bool _hidePassword = true;
-  bool _hideConfirm = true;
   bool _agreed = false;
 
   @override
@@ -51,7 +50,7 @@ class _SignUpPageState extends State<SignUpPage> {
       agreedToTerms: _agreed,
     );
     final body = {...data.toJson(), 'phone': _phone.text, 'dob': _dob.text};
-    debugPrint(body.toString()); // Send this to your API
+    debugPrint(body.toString()); // Send to API, remove before release
     ScaffoldMessenger.of(
       context,
     ).showSnackBar(SnackBar(content: Text('Welcome, ${data.fullName}')));
@@ -67,33 +66,6 @@ class _SignUpPageState extends State<SignUpPage> {
     if (picked == null || !mounted) return;
     _dob.text = picked.toIso8601String().split('T').first;
   }
-
-  InputDecoration _decoration(String hint, IconData icon, {Widget? suffix}) {
-    final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(14),
-      borderSide: BorderSide.none,
-    );
-    const iconBox = BoxConstraints(minWidth: 46, minHeight: 44);
-    return InputDecoration(
-      hintText: hint,
-      hintStyle: const TextStyle(fontSize: 15, color: AppColor.hint),
-      isDense: true,
-      contentPadding: const EdgeInsets.symmetric(vertical: 13),
-      prefixIcon: Icon(icon, color: AppColor.primary, size: 20),
-      prefixIconConstraints: iconBox,
-      suffixIcon: suffix,
-      suffixIconConstraints: iconBox,
-      filled: true,
-      fillColor: AppColor.fieldFill,
-      border: border,
-      enabledBorder: border,
-    );
-  }
-
-  Widget _label(String text) => Padding(
-    padding: const EdgeInsets.only(bottom: 6),
-    child: Text(text, style: const TextStyle(fontSize: 18)),
-  );
 
   @override
   Widget build(BuildContext context) {
@@ -146,98 +118,69 @@ class _SignUpPageState extends State<SignUpPage> {
                     ],
                   ),
                   const SizedBox(height: 22),
-                  const Text(
-                    'Register now',
-                    style: TextStyle(fontSize: 42),
-                  ),
+                  const Text('Register now', style: TextStyle(fontSize: 42)),
                   const SizedBox(height: 20),
-                  _label('Name'),
-                  TextFormField(
+                  TextFieldWidget(
+                    label: 'Name',
+                    hint: 'Full Name',
+                    icon: Icons.person,
                     controller: _name,
                     validator: RegisterModel.validateName,
-                    autovalidateMode: AutovalidateMode.onUserInteraction,
-                    decoration: _decoration('Full Name', Icons.person),
                   ),
                   const SizedBox(height: 8),
-                  _label('Email'),
-                  TextFormField(
+                  TextFieldWidget(
+                    label: 'Email',
+                    hint: 'Email Address',
+                    icon: Icons.email,
                     controller: _email,
                     validator: RegisterModel.validateEmail,
-                    autovalidateMode: AutovalidateMode.onUserInteraction,
                     keyboardType: TextInputType.emailAddress,
-                    decoration: _decoration('Email Address', Icons.email),
                   ),
                   const SizedBox(height: 8),
-                  _label('Phone Number'),
-                  TextFormField(
+                  TextFieldWidget(
+                    label: 'Phone Number',
+                    hint: 'Phone Number',
+                    icon: Icons.phone,
                     controller: _phone,
                     validator: (v) => RegExp(r'^9\d{9}$').hasMatch(v ?? '')
                         ? null
                         : 'Enter a 10 digit mobile number',
-                    autovalidateMode: AutovalidateMode.onUserInteraction,
                     keyboardType: TextInputType.phone,
                     inputFormatters: [
                       FilteringTextInputFormatter.digitsOnly,
                       LengthLimitingTextInputFormatter(10),
                     ],
-                    decoration: _decoration('Phone Number', Icons.phone),
                   ),
                   const SizedBox(height: 8),
-                  _label('Date of Birth'),
-                  TextFormField(
+                  TextFieldWidget(
+                    label: 'Date of Birth',
+                    hint: 'YYYY-MM-DD',
+                    icon: Icons.calendar_today,
                     controller: _dob,
                     readOnly: true,
                     onTap: _pickDob,
                     validator: (v) => v == null || v.isEmpty
                         ? 'Select your date of birth'
                         : null,
-                    autovalidateMode: AutovalidateMode.onUserInteraction,
-                    decoration: _decoration('YYYY-MM-DD', Icons.calendar_today),
                   ),
                   const SizedBox(height: 8),
-                  _label('Password'),
-                  TextFormField(
+                  TextFieldWidget(
+                    label: 'Password',
+                    hint: 'New Password',
+                    icon: Icons.vpn_key,
                     controller: _password,
                     validator: RegisterModel.validatePassword,
-                    autovalidateMode: AutovalidateMode.onUserInteraction,
-                    obscureText: _hidePassword,
-                    decoration: _decoration(
-                      'New Password',
-                      Icons.vpn_key,
-                      suffix: IconButton(
-                        icon: Icon(
-                          _hidePassword
-                              ? Icons.visibility_off_outlined
-                              : Icons.visibility_outlined,
-                          size: 20,
-                        ),
-                        onPressed: () =>
-                            setState(() => _hidePassword = !_hidePassword),
-                      ),
-                    ),
+                    isPassword: true,
                   ),
                   const SizedBox(height: 8),
-                  _label('Confirm Password'),
-                  TextFormField(
+                  TextFieldWidget(
+                    label: 'Confirm Password',
+                    hint: 'Confirm Password',
+                    icon: Icons.lock,
                     controller: _confirm,
                     validator: (v) =>
                         RegisterModel.validateConfirm(v, _password.text),
-                    autovalidateMode: AutovalidateMode.onUserInteraction,
-                    obscureText: _hideConfirm,
-                    decoration: _decoration(
-                      'Confirm Password',
-                      Icons.lock,
-                      suffix: IconButton(
-                        icon: Icon(
-                          _hideConfirm
-                              ? Icons.visibility_off_outlined
-                              : Icons.visibility_outlined,
-                          size: 20,
-                        ),
-                        onPressed: () =>
-                            setState(() => _hideConfirm = !_hideConfirm),
-                      ),
-                    ),
+                    isPassword: true,
                   ),
                   const SizedBox(height: 18),
                   Row(
@@ -290,7 +233,7 @@ class _SignUpPageState extends State<SignUpPage> {
                     alignment: WrapAlignment.center,
                     children: [
                       const Text(
-                        "Don't have an account?",
+                        'Already have an account? ',
                         style: TextStyle(
                           fontSize: 18,
                           color: AppColor.inactive,

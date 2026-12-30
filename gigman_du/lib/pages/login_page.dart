@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../model/login_model.dart';
 import '../theme/app_color.dart';
+import '../widgets/text_field_widget.dart';
 import 'dashboard_page.dart';
 import 'register_page.dart';
 
@@ -16,7 +17,6 @@ class _SignInPageState extends State<SignInPage> {
   final _formKey = GlobalKey<FormState>();
   final _email = TextEditingController();
   final _password = TextEditingController();
-  bool _hidePassword = true;
 
   @override
   void dispose() {
@@ -28,39 +28,12 @@ class _SignInPageState extends State<SignInPage> {
   void _login() {
     if (!_formKey.currentState!.validate()) return;
     final data = LoginModel(email: _email.text, password: _password.text);
-    debugPrint(data.toJson().toString()); // Send this to your API
+    debugPrint(data.toJson().toString()); // Send to API, remove before release
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (_) => const DashboardPage()),
     );
   }
-
-  InputDecoration _decoration(String hint, IconData icon, {Widget? suffix}) {
-    final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(14),
-      borderSide: BorderSide.none,
-    );
-    const iconBox = BoxConstraints(minWidth: 46, minHeight: 44);
-    return InputDecoration(
-      hintText: hint,
-      hintStyle: const TextStyle(fontSize: 15, color: AppColor.hint),
-      isDense: true,
-      contentPadding: const EdgeInsets.symmetric(vertical: 13),
-      prefixIcon: Icon(icon, color: AppColor.primary, size: 20),
-      prefixIconConstraints: iconBox,
-      suffixIcon: suffix,
-      suffixIconConstraints: iconBox,
-      filled: true,
-      fillColor: AppColor.fieldFill,
-      border: border,
-      enabledBorder: border,
-    );
-  }
-
-  Widget _label(String text) => Padding(
-    padding: const EdgeInsets.only(bottom: 6),
-    child: Text(text, style: const TextStyle(fontSize: 18)),
-  );
 
   @override
   Widget build(BuildContext context) {
@@ -113,41 +86,25 @@ class _SignInPageState extends State<SignInPage> {
                     ],
                   ),
                   const SizedBox(height: 22),
-                  const Text(
-                    'Welcome back',
-                    style: TextStyle(fontSize: 42),
-                  ),
+                  const Text('Welcome back', style: TextStyle(fontSize: 42)),
                   const SizedBox(height: 34),
-                  _label('Email'),
-                  TextFormField(
+                  TextFieldWidget(
+                    label: 'Email',
+                    hint: 'Email Address',
+                    icon: Icons.email,
                     controller: _email,
                     validator: LoginModel.validateEmail,
-                    autovalidateMode: AutovalidateMode.onUserInteraction,
                     keyboardType: TextInputType.emailAddress,
-                    decoration: _decoration('Email Address', Icons.email),
                   ),
                   const SizedBox(height: 22),
-                  _label('Password'),
-                  TextFormField(
+                  TextFieldWidget(
+                    label: 'Password',
+                    hint: 'Password',
+                    icon: Icons.vpn_key,
                     controller: _password,
                     validator: LoginModel.validatePassword,
-                    autovalidateMode: AutovalidateMode.onUserInteraction,
-                    obscureText: _hidePassword,
+                    isPassword: true,
                     onFieldSubmitted: (_) => _login(),
-                    decoration: _decoration(
-                      'New Password',
-                      Icons.vpn_key,
-                      suffix: IconButton(
-                        icon: Icon(
-                          _hidePassword
-                              ? Icons.visibility_off_outlined
-                              : Icons.visibility_outlined,
-                          size: 20,
-                        ),
-                        onPressed: () =>
-                            setState(() => _hidePassword = !_hidePassword),
-                      ),
-                    ),
                   ),
                   const SizedBox(height: 18),
                   const Text(
@@ -180,7 +137,7 @@ class _SignInPageState extends State<SignInPage> {
                     alignment: WrapAlignment.center,
                     children: [
                       const Text(
-                        "Don't have an account?",
+                        "Don't have an account? ",
                         style: TextStyle(
                           fontSize: 18,
                           color: AppColor.inactive,

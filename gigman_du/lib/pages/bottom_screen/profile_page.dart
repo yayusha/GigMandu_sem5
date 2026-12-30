@@ -1,8 +1,7 @@
+import 'package:gigman_du/pages/login_page.dart';
+import 'package:gigman_du/theme/app_color.dart';
+import 'package:gigman_du/widgets/profile_card.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../../theme/app_color.dart';
-import '../../widgets/profile_card.dart';
-import '../login_page.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -14,6 +13,7 @@ class ProfileScreen extends StatelessWidget {
       children: [
         const Text(
           'Profile',
+          textAlign: TextAlign.center,
           style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 16),
@@ -26,7 +26,7 @@ class ProfileScreen extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         const Text(
-          'Aayusha',
+          'Aayusha Shrestha',
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
         ),
